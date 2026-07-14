@@ -1,92 +1,278 @@
-import pygame
-import random
-import math
-import sys
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry Adiiii ❤️</title>
 
-pygame.init()
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@700&display=swap" rel="stylesheet">
 
-WIDTH, HEIGHT = 1100, 700
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("For Adiii ❤️")
+<style>
 
-clock = pygame.time.Clock()
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-font1 = pygame.font.SysFont("comicsansms", 48, bold=True)
-font2 = pygame.font.SysFont("comicsansms", 38, bold=True)
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
 
-message = [
-    "I AM SORRY ADIIII...",
-    "",
-    "SORRY FOR UPSETTING YOU MY LOVE...",
-    "",
-    "YOU MEAN A LOT TO ME...",
-    "",
-    "CAN'T SEE YOU BEING",
-    "UPSET BECAUSE OF ME ❤️"
-]
+background:linear-gradient(-45deg,
+#4B0082,
+#6A5ACD,
+#4169E1,
+#00BFFF);
 
-hearts = []
+background-size:400% 400%;
+animation:gradient 12s ease infinite;
+}
 
-for i in range(40):
-    hearts.append([
-        random.randint(0, WIDTH),
-        random.randint(0, HEIGHT),
-        random.randint(2, 5)
-    ])
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
 
-t = 0
+.container{
 
-running = True
+width:85%;
+max-width:900px;
 
-while running:
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
+padding:50px;
 
-    # Animated Gradient
-    for y in range(HEIGHT):
+border-radius:25px;
 
-        r = int(70 + 50 * math.sin(t + y / 120))
-        g = int(40 + 20 * math.sin(t))
-        b = int(170 + 60 * math.cos(t + y / 150))
+box-shadow:0 0 40px rgba(255,255,255,.4);
 
-        pygame.draw.line(screen, (r, g, b), (0, y), (WIDTH, y))
+text-align:center;
 
-    # Floating Hearts
-    for heart in hearts:
+animation:fade 2s;
 
-        text = font2.render("❤", True, (255, 120, 180))
-        screen.blit(text, (heart[0], heart[1]))
+z-index:2;
 
-        heart[1] -= heart[2]
+}
 
-        if heart[1] < -40:
-            heart[1] = HEIGHT + random.randint(10, 100)
-            heart[0] = random.randint(0, WIDTH)
+@keyframes fade{
 
-    glow = int(180 + 75 * math.sin(t * 2))
+from{
+opacity:0;
+transform:translateY(50px);
+}
 
-    title = font1.render("I'm Sorry ❤️", True, (255, glow, 255))
-    screen.blit(title, (320, 60))
+to{
+opacity:1;
+transform:translateY(0);
+}
 
-    y = 170
+}
 
-    for line in message:
+.title{
 
-        shadow = font2.render(line, True, (20, 20, 20))
-        screen.blit(shadow, (154, y + 3))
+font-family:'Great Vibes',cursive;
 
-        txt = font2.render(line, True, (255, 255, 255))
-        screen.blit(txt, (150, y))
+font-size:72px;
 
-        y += 60
+color:white;
 
-    pygame.display.flip()
+text-shadow:
+0 0 15px white,
+0 0 30px violet,
+0 0 45px cyan;
 
-    t += 0.03
+margin-bottom:30px;
 
-    clock.tick(60)
+}
 
-pygame.quit()
-sys.exit()
+.message{
+
+font-size:34px;
+
+font-weight:bold;
+
+line-height:1.8;
+
+color:white;
+
+text-shadow:
+0 0 8px white,
+0 0 20px violet,
+0 0 35px cyan;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%,100%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.04);
+}
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-50px;
+
+color:pink;
+
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+.sparkle{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+from{
+opacity:.2;
+transform:scale(1);
+}
+
+to{
+opacity:1;
+transform:scale(2);
+}
+
+}
+
+.footer{
+
+margin-top:35px;
+
+font-size:24px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ffd1ff;
+
+text-shadow:0 0 15px white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+
+I'm Sorry, Adiiii ❤️
+
+</div>
+
+<div class="message">
+
+I AM SORRY ADIIII... 💜<br><br>
+
+SORRY FOR UPSETTING YOU MY LOVE... 💙<br><br>
+
+YOU MEAN A LOT TO ME... ❤️<br><br>
+
+CAN'T SEE YOU BEING UPSET FROM ME... 💖
+
+</div>
+
+<div class="footer">
+
+Please Smile Again... 😊❤️
+
+</div>
+
+</div>
+
+<script>
+
+// Floating Hearts
+
+for(let i=0;i<50;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*28)+"px";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+// Sparkles
+
+for(let i=0;i<150;i++){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+document.body.appendChild(s);
+
+}
+
+</script>
+
+</body>
+</html>
