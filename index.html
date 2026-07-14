@@ -1,0 +1,92 @@
+import pygame
+import random
+import math
+import sys
+
+pygame.init()
+
+WIDTH, HEIGHT = 1100, 700
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("For Adiii ❤️")
+
+clock = pygame.time.Clock()
+
+font1 = pygame.font.SysFont("comicsansms", 48, bold=True)
+font2 = pygame.font.SysFont("comicsansms", 38, bold=True)
+
+message = [
+    "I AM SORRY ADIIII...",
+    "",
+    "SORRY FOR UPSETTING YOU MY LOVE...",
+    "",
+    "YOU MEAN A LOT TO ME...",
+    "",
+    "CAN'T SEE YOU BEING",
+    "UPSET BECAUSE OF ME ❤️"
+]
+
+hearts = []
+
+for i in range(40):
+    hearts.append([
+        random.randint(0, WIDTH),
+        random.randint(0, HEIGHT),
+        random.randint(2, 5)
+    ])
+
+t = 0
+
+running = True
+
+while running:
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Animated Gradient
+    for y in range(HEIGHT):
+
+        r = int(70 + 50 * math.sin(t + y / 120))
+        g = int(40 + 20 * math.sin(t))
+        b = int(170 + 60 * math.cos(t + y / 150))
+
+        pygame.draw.line(screen, (r, g, b), (0, y), (WIDTH, y))
+
+    # Floating Hearts
+    for heart in hearts:
+
+        text = font2.render("❤", True, (255, 120, 180))
+        screen.blit(text, (heart[0], heart[1]))
+
+        heart[1] -= heart[2]
+
+        if heart[1] < -40:
+            heart[1] = HEIGHT + random.randint(10, 100)
+            heart[0] = random.randint(0, WIDTH)
+
+    glow = int(180 + 75 * math.sin(t * 2))
+
+    title = font1.render("I'm Sorry ❤️", True, (255, glow, 255))
+    screen.blit(title, (320, 60))
+
+    y = 170
+
+    for line in message:
+
+        shadow = font2.render(line, True, (20, 20, 20))
+        screen.blit(shadow, (154, y + 3))
+
+        txt = font2.render(line, True, (255, 255, 255))
+        screen.blit(txt, (150, y))
+
+        y += 60
+
+    pygame.display.flip()
+
+    t += 0.03
+
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()
